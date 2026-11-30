@@ -14,3 +14,5 @@ The isolated model screens provide context for whether the symptom occurs on one
 **Türkçe değerlendirme.** MiniCPM5 ve Qwen3.5 deneylerinde tamamlanmayan kipler kapsam dışında kalır. Phi ve RWKV için 79 görevlik küme daha geniş bir örneklemdi. Hy-MT2 ve Jamba2 tarihsel iletişimle sınırlı elemeden geçti. CosmosGPT’nin ayrı 50 vakalık denemesinde istem biçimi ve eğitim, tekrar ve doğruluk ölçümlerini farklı yönde değiştirdi. Bu sayılar tek bir başarı tablosu gibi karşılaştırılamaz. Üretim sınırına ulaşan koşulları doğal EOS veya modelin bağımsız iletişim becerisi ile eşitlemeyin.
 
 Only aggregate observations are disclosed in this appendix. The associated models, private selection context, datasets and checkpoints are outside the release.
+
+**0.1.1 audit note:** Exact comparator revisions, individual prompts, outputs, and scoring records are not included for these screens. These aggregate historical observations cannot establish independently verifiable comparative performance.

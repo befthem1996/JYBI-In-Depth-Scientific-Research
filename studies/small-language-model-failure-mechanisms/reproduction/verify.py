@@ -35,9 +35,14 @@ def manifest():
     return len(inventory)
 
 def summarize():
+    if not __debug__:
+        raise RuntimeError("Run this evidence verifier without Python -O (assertions are required)")
     panels = defaultdict(Counter)
-    for row in records("bilingual-outcomes.jsonl"):
+    bilingual = records("bilingual-outcomes.jsonl")
+    assert len(bilingual) == len({(r["arm"], r["language"], r["case"]) for r in bilingual}) == 56
+    for row in bilingual:
         assert isinstance(row["natural_eos"], bool) and row["output_tokens"] > 0
+        assert row["grade"] in {"full", "partial", "failed"}
         c = panels[f"{row['arm']}-{row['language']}"]
         c.update([row["grade"], "total"])
         c["eos"] += row["natural_eos"]
@@ -71,6 +76,10 @@ def summarize():
     recipe = read("negative-recipe.json")
     trajectory = records("negative-trajectory.jsonl")
     assert len(trajectory) == recipe["steps"] + 1 == 97
+    assert [r["step"] for r in trajectory] == list(range(97))
+    assert len(recipe["updates"]) == recipe["steps"] == 96
+    assert len(recipe["measurement_probes"]) == 12
+    assert all(len(r["positions"]) == 12 for r in trajectory)
     assert len({ex["id"] for ex in recipe["examples"]}) == 14
     keys = {ex["id"] for ex in recipe["examples"]}
     assert {k for batch in recipe["updates"] for k in batch} == keys
@@ -83,7 +92,10 @@ def summarize():
     entropies = [mean(x["entropy_nats"] for x in trajectory[i]["positions"]) for i in (0,96)]
 
     directions = read("direction-probes.json")
+    assert [r["index"] for r in directions["positions"]] == list(range(46))
+    assert len(directions["conditions"]) == 21 and all(len(v) == 46 for v in directions["conditions"].values())
     held = [r["index"] for r in directions["positions"] if r["group"] == "validate-comma"]
+    assert len(held) == 15
     dose = {}
     for key in ("A/none", "A/sham", "A/offset-quarter", "A/offset-half", "A/offset-full",
                 "A/random", "A/other", "C/none", "C/offset-full"):
@@ -92,11 +104,14 @@ def summarize():
     assert list(dose.values()) == [0, 0, 12, 15, 15, 0, 0, 15, 0]
 
     records_all = records("outcomes.jsonl")
-    assert len(records_all) == 547
+    assert len(records_all) == len({(r["family"], r["condition"], r["case"]) for r in records_all}) == 547
     repair = defaultdict(Counter)
     intervention = defaultdict(Counter)
     for row in records_all:
-        assert row["comma_tokens"] <= row["output_tokens"]
+        assert 0 <= row["comma_tokens"] <= row["output_tokens"] and row["output_tokens"] > 0
+        assert row["grade"] in {"full", "partial", "failed"}
+        assert isinstance(row["pure_comma"], bool) and isinstance(row["natural_eos"], bool)
+        assert row["pure_comma"] == (row["comma_tokens"] == row["output_tokens"])
         if row["pure_comma"]:
             assert row["pure_comma_output"] == "," * row["output_tokens"]
         if row["family"] == "frozen_repair":
@@ -110,8 +125,16 @@ def summarize():
             c["novel_full"] += row["grade"] == "full"
     assert all(c["total"] == 26 and c["novel_total"] == 8 and c["novel_full"] == 0 for c in repair.values())
     assert len(repair) == 14 and len(intervention) == 18
-    assert [repair[f"R/{p}"]["full"] for p in ("1.0","1.1")] == [4,5]
-    assert intervention["A/offset-half/1.0"]["pure_comma"] == 8
+    expected_full = {"A": (8,4), "F": (9,5), "C": (0,0), "S": (6,5),
+                     "P": (4,5), "M": (4,5), "R": (4,5)}
+    assert all(tuple(repair[f"{arm}/{p}"]["full"] for p in ("1.0","1.1")) == expected
+               for arm, expected in expected_full.items())
+    assert len({tuple(sorted((r["case"], r["set"], r["language"])
+                            for r in records_all if r["family"] == "frozen_repair" and r["condition"] == condition))
+                for condition in repair}) == 1
+    assert intervention["A/offset-half/1.0"]["total"] == intervention["A/offset-half/1.0"]["pure_comma"] == 8
+    assert all(r["output_tokens"] == 72 for r in records_all if r["condition"] == "A/offset-half/1.0")
+    assert intervention["C/offset-full/1.0"]["total"] == 8
     assert intervention["C/offset-full/1.0"]["pure_comma"] == 0
     assert intervention["C/offset-full/1.0"]["full"] == 0
     return {"manifest_files": manifest(), "bilingual": panels, "symbols": symbol_counts,

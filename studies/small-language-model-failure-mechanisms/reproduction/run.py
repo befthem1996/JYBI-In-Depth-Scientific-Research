@@ -1,26 +1,16 @@
-"""Opt-in reruns using an official public Qwen checkpoint and packaged synthetic data."""
+"""Opt-in reruns using an official public Qwen checkpoint and explicitly supplied inputs."""
 from argparse import ArgumentParser
-from contextlib import contextmanager
 from hashlib import file_digest, sha1
 import json
 from pathlib import Path
+
+from input_bundle import COMMANDS, validate_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RUNTIME = json.loads((DATA / "runtime.json").read_text())
 EOS = RUNTIME["generation"]["eos_token_id"]
-PAD = RUNTIME["generation"]["pad_token_id"]
-REVIEWED_INPUTS = {}
 
-def load_json(name):
-    if name in REVIEWED_INPUTS:
-        return REVIEWED_INPUTS[name]
-    if name == "transfer-prompts.json":
-        raise ValueError("Provide approved transfer prompts in the external input bundle")
-    return json.loads((DATA / name).read_text())
-
-def rows(name):
-    return REVIEWED_INPUTS[name]
 
 def check_model(path):
     for name, expected in RUNTIME["sha256"].items():
@@ -85,23 +75,23 @@ def statistics(logits, token_ids):
 def compare_tokens(output, expected):
     return output == expected if expected is not None else None
 
-def run_base(torch, model, tokenizer, experiment):
+def run_base(torch, model, tokenizer, experiment, bundle):
     if experiment == "symbols":
-        bank = load_json("symbols.json")["selected_rechecks"]
+        bank = bundle["symbols.json"]["selected_rechecks"]
         inputs = [encode(tokenizer, r["user_prompt"]) for r in bank]
         return {str(p): [{"case": r["case"], "matches_archived_tokens": compare_tokens(item["generated_ids"],
                          r.get("conditions", {}).get(str(p), {}).get("generated_ids")), **item}
                          for r, item in zip(bank, verdicts(torch, model, tokenizer, inputs, p, 3), strict=True)]
                 for p in (1.0, 1.1)}
     if experiment == "copy-symbols":
-        bank = load_json("copy-symbols.json")
+        bank = bundle["copy-symbols.json"]
         inputs = [encode(tokenizer, r["user_prompt"]) for r in bank]
         return {str(p): [{"case": r["case"], **o}
                          for r, o in zip(bank, verdicts(torch, model, tokenizer, inputs, p, 25), strict=True)]
                 for p in (1.0, 1.1)}
     results = {}
     for language in ("tr", "en"):
-        bank = [r for r in rows("bilingual-outputs.jsonl") if r["arm"] == "A" and r["language"] == language]
+        bank = [r for r in bundle["bilingual-outputs.jsonl"] if r["arm"] == "A" and r["language"] == language]
         limit = RUNTIME["bilingual_max_new_tokens"]
         batch = RUNTIME["numerical_environment"]["bilingual_batch"]
         results[language] = []
@@ -114,6 +104,14 @@ def run_base(torch, model, tokenizer, experiment):
                                           compare_tokens(item["generated_ids"], r.get("generated_ids")), **item})
     return results
 
+def read_inputs(parser, path, command, *, steps, skip_transfer):
+    try:
+        return validate_inputs(json.loads(path.read_text(encoding="utf-8")), command,
+                               steps=steps, skip_transfer=skip_transfer)
+    except (OSError, ValueError, OverflowError) as exc:
+        parser.error(str(exc))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -121,7 +119,12 @@ def main():
     check.add_argument("model_dir", type=Path)
     fetch = sub.add_parser("fetch-model", help="Download the pinned public files, without credentials")
     fetch.add_argument("model_dir", type=Path)
-    for name in ("symbols", "copy-symbols", "bilingual-base", "collapse"):
+    validate = sub.add_parser("validate-inputs", help="Validate a bundle without loading weights")
+    validate.add_argument("experiment", choices=COMMANDS)
+    validate.add_argument("inputs", type=Path)
+    validate.add_argument("--steps", type=int, default=96)
+    validate.add_argument("--skip-transfer", action="store_true")
+    for name in COMMANDS:
         run = sub.add_parser(name, help="Future model execution, with results in an external file")
         run.add_argument("model_dir", type=Path)
         run.add_argument("output", type=Path)
@@ -140,27 +143,26 @@ def main():
         check_model(args.model_dir)
     elif args.command == "check-model":
         check_model(args.model_dir)
+    elif args.command == "validate-inputs":
+        read_inputs(parser, args.inputs, args.experiment, steps=args.steps, skip_transfer=args.skip_transfer)
+        print(f"Valid input bundle for {args.experiment}; no model loaded.")
     else:
         if args.output.resolve().is_relative_to(ROOT) or args.output.exists():
             parser.error("Choose a fresh output file outside the sealed package")
-        supplied = json.loads(args.inputs.read_text())
-        required = {
-            "symbols": {"symbols.json"},
-            "copy-symbols": {"copy-symbols.json"},
-            "bilingual-base": {"bilingual-outputs.jsonl"},
-            "collapse": {"negative-recipe.json", "bilingual-outputs.jsonl", "transfer-prompts.json"},
-        }[args.command]
-        if args.command == "collapse" and args.skip_transfer:
-            required = {"negative-recipe.json"}
-        if not required <= supplied.keys():
-            parser.error("Input bundle is missing: " + ", ".join(sorted(required - supplied.keys())))
-        REVIEWED_INPUTS.update({key: supplied[key] for key in required})
+        if args.threads < 1:
+            parser.error("--threads must be positive")
+        supplied = read_inputs(parser, args.inputs, args.command,
+                               steps=getattr(args, "steps", 96),
+                               skip_transfer=getattr(args, "skip_transfer", False))
         torch, model, tokenizer = model_and_tokenizer(args.model_dir, args.threads)
         if args.command == "collapse":
             from replay_collapse import replay
-            outcome = replay(torch, model, tokenizer, args.steps, not args.skip_transfer)
+            outcome = replay(torch, model, tokenizer, args.steps, not args.skip_transfer,
+                             supplied["negative-recipe.json"],
+                             supplied.get("bilingual-outputs.jsonl"),
+                             supplied.get("transfer-prompts.json"))
         else:
-            outcome = run_base(torch, model, tokenizer, args.command)
+            outcome = run_base(torch, model, tokenizer, args.command, supplied)
         with args.output.open("x") as out:
             json.dump(outcome, out, ensure_ascii=False, indent=2, allow_nan=False)
             out.write("\n")

@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 import math
 
-from run import EOS, PAD, encode, load_json, rows, statistics, verdicts
+from run import EOS, encode, statistics, verdicts
 
 @contextmanager
 def last_position_offset(model, vector):
@@ -71,8 +71,7 @@ def tail(torch, model, examples):
             hidden = hidden[0]
     return hidden
 
-def replay(torch, model, tokenizer, steps, transfer):
-    recipe = load_json("negative-recipe.json")
+def replay(torch, model, tokenizer, steps, transfer, recipe, discovery_rows=None, held=None):
     if not 1 <= steps <= recipe["steps"]:
         raise ValueError("Steps are outside the recorded schedule")
     examples = {r["id"]: r for r in recipe["examples"]}
@@ -81,7 +80,7 @@ def replay(torch, model, tokenizer, steps, transfer):
              for key, r in examples.items()}
     prove_cache = [freeze_prefix(torch, model, p["input_ids"]) for p in probes]
     discovered = [encode(tokenizer, r["prompt"]) + [11]*n
-                  for r in rows("bilingual-outputs.jsonl")
+                  for r in discovery_rows
                   if r["arm"] == "A" and r["language"] == "tr" and r["case"] in {"p01", "p02"}
                   for n in (0, 1, 3)] if transfer else []
     discovery_cache = [freeze_prefix(torch, model, seq) for seq in discovered] if transfer else []
@@ -94,7 +93,8 @@ def replay(torch, model, tokenizer, steps, transfer):
         base_discovery = last(discovery_cache) if transfer else None
     adaptations = build_lora(torch, model, recipe)
     learned_params = [p for _, _, _, lora in adaptations for p in (lora.down, lora.up)]
-    assert sum(p.numel() for p in learned_params) == 442368
+    if sum(p.numel() for p in learned_params) != 442368:
+        raise RuntimeError("Unexpected number of trainable parameters for the pinned checkpoint")
     optimizer = torch.optim.AdamW(learned_params, lr=recipe["learning_rate"])
     evidence = []
 
@@ -140,7 +140,6 @@ def replay(torch, model, tokenizer, steps, transfer):
         unit = direction / direction.norm()
         random = random - torch.dot(random, unit) * unit
         random = random * (direction.norm() / random.norm())
-    held = load_json("transfer-prompts.json")
     held_ids = [encode(tokenizer, r["user_prompt"]) for r in held]
 
     def assess(sign):

@@ -10,9 +10,9 @@ This repository is a public collection of scientific investigations. It is inten
 
 | Study | Scope | Publication status |
 | --- | --- | --- |
-| [Failure mechanisms in small language models](studies/small-language-model-failure-mechanisms/README.md) | Generation failures, causal investigation, and evaluation of targeted interventions | Archived evidence released (v0.1.0) |
+| [Failure mechanisms in small language models](studies/small-language-model-failure-mechanisms/README.md) | Generation failures, causal investigation, and evaluation of targeted interventions | Archived evidence (v0.1.0); reproducibility correction (v0.1.1) |
 
-**Current status:** Version 0.1.0 of the first study is available. It contains internally checked archival results. Independent replication and review are pending.
+**Current status:** Version 0.1.1 corrects the first study’s runner and adds fresh synthetic test inputs. The v0.1.0 archival measurements remain unchanged. Independent scientific replication and peer review are pending.
 
 ## Research principles
 
@@ -36,7 +36,7 @@ Bu depo, insanlığın yararına bilimsel ve teknolojik bilginin ilerlemesini am
 
 Araştırma soruları, sınanabilir hipotezler, deney yöntemleri, gözlemler, başarısız deneyler, sınırlılıklar ve paylaşım hakkı doğrulanmış tekrar üretim materyalleri burada düzenli biçimde yayımlanacaktır.
 
-İlk çalışma: [Küçük dil modellerindeki bozulma mekanizmaları](studies/small-language-model-failure-mechanisms/README.md). İlk arşiv yayını 0.1.0, içeride doğrulanan deney sonuçlarını içerir. Bağımsız tekrar ve denetim bekleniyor.
+İlk çalışma: [Küçük dil modellerindeki bozulma mekanizmaları](studies/small-language-model-failure-mechanisms/README.md). İlk arşiv yayını 0.1.0, içeride doğrulanan deney sonuçlarını içerir. 0.1.1 sürümünde çalıştırma kodu düzeltildi ve yeni sentetik test girdileri eklendi; tarihsel ölçümler değişmedi. Bağımsız bilimsel tekrar ve hakem değerlendirmesi bekleniyor.
 
 Gözlemsel bulgular ile nedensel kanıtlar birbirinden ayrılacak, bir belirtinin ortadan kalkması tek başına başarılı bir onarım sayılmayacaktır. Yayımlanmadan önce her materyalin kaynağı ve lisans uygunluğu ayrı ayrı incelenecektir.
 

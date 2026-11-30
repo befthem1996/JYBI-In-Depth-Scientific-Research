@@ -16,3 +16,7 @@
 | `transfer-cases.json` | Eight held-out IDs and language labels. / Sekiz bağımsız doğrulama kimliği. |
 
 Human and structured assessments are marked in the reports. Presence of EOS does not establish completion. See the [rights review](PROVENANCE.md).
+
+## Separate 0.1.1 example
+
+[Fresh synthetic smoke-test inputs](examples/README.md) are newly authored, not part of the historical evidence or its denominators. They contain no archived outputs or claimed model results. All files within `data/` are unchanged from v0.1.0.
