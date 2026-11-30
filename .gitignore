@@ -1,0 +1,37 @@
+# Local-only material; keep public publication artifacts in reviewed study paths.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets/
+private/
+quarantine/
+unreviewed/
+raw-private/
+local-runs/
+# Model binaries and adapters require a separate rights and release review.
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.bin
+# Large intermediate archives are not public release artifacts by default.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+# Local execution files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
