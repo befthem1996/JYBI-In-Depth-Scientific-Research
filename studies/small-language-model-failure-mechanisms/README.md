@@ -1,26 +1,14 @@
 # Failure mechanisms in small language models
 
-**Publication status:** Preparation; no experimental results released.
+**Version 0.1.0 · internally checked archival evidence · independent replication and review pending.**
 
-## Research question
+This study asks how prompt echoing, unrelated tokens, repetitive generation and premature termination arise in a small instruction-tuned model. It separates changes in raw model scores from changes made by the decoder. The evidence supports a targeted explanation of comma collapse in one trained configuration. Correct communication was not restored across held-out tasks.
 
-How can undesirable generation behavior in small language models be characterized, isolated experimentally, and evaluated under targeted interventions without damaging unrelated capabilities?
+- [English report](REPORT.en.md) · [Türkçe rapor](REPORT.tr.md)
+- [Research record](RESEARCH_RECORD.md) · [Literature](REFERENCES.md) · [Exploratory model screens](SCREENING.md)
+- [Methods and reproducibility](REPRODUCE.en.md) · [Türkçe yeniden üretim](REPRODUCE.tr.md)
+- [Data dictionary](DATA.md) · [Provenance and rights](PROVENANCE.md) · [Integrity manifest](SHA256SUMS)
 
-## Planned scope of the research publication
+Türkçe özet. Çalışma istem yankısı, ilgisiz tokenlar, tekrar döngüleri ve erken EOS’u araştırıyor. Ham model skoru ile üretim işlemcisinin etkisi ayrı ölçüldü. Kontrollü müdahaleler bir eğitim yapılandırmasındaki virgül çöküşünü açıkladı. Yeni iletişim görevlerinde genel onarım doğrulanmadı.
 
-- Degenerate or repetitive generation and unexpected token selection.
-- Premature termination and incomplete task execution.
-- Distinguishing decoding effects from internal representational effects.
-- Comparing observational associations with causal intervention evidence.
-- Evaluating restoration of correct behavior, generalization to unseen tasks, and collateral regressions.
-- Documenting negative and inconclusive findings.
-
-These are research topics, not claims that a mechanism has been discovered or that a repair has succeeded.
-
-## Publication materials
-
-A reviewed release may include a scientific report, experimental protocols, baseline and control comparisons, permitted reproduction code, anonymized evidence, provenance and licensing records, and integrity manifests. Exact model identities and versions will be documented only with the reviewed research package.
-
-No raw datasets, weights, adapters, source experiments or results are currently included. No independent replication or peer-review claim is made.
-
-See the [publication policy](../../RESEARCH_POLICY.md) and [licensing requirements](../../LICENSING.md).
+See the [research policy](../../RESEARCH_POLICY.md) and [repository licensing policy](../../LICENSING.md).

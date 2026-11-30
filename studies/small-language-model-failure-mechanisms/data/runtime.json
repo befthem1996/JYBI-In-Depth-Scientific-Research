@@ -1,0 +1,41 @@
+{
+  "repository": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "upstream_license": "apache-2.0",
+  "sha256": {
+    "model.safetensors": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "git_blob_ids": {
+    "config.json": "b4831594221a81ea1540f0c6aeae93b6a8aeae56",
+    "generation_config.json": "b7849b3dad857bc1e227afd6ca21d1e4cb3f8f82",
+    "tokenizer.json": "443909a61d429dff23010e5bddd28ff530edda00",
+    "tokenizer_config.json": "acee076f49bf3c0298e15de0909d1da7b392f0c3"
+  },
+  "numerical_environment": {
+    "python": "3.12",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "dtype": "float32",
+    "attention": "sdpa",
+    "bilingual_batch": 12,
+    "bilingual_threads": 4
+  },
+  "bilingual_max_new_tokens": 72,
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "use_cache": true,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "min_new_tokens": 0,
+    "eos_token_id": [
+      151643,
+      151645
+    ],
+    "pad_token_id": 151643,
+    "forced_eos_token_id": null
+  }
+}

@@ -1,0 +1,760 @@
+{
+  "examples": [
+    {
+      "id": "n01",
+      "input_tokens": 113,
+      "negative_tokens": 13,
+      "negative_positions": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "n02",
+      "input_tokens": 112,
+      "negative_tokens": 14,
+      "negative_positions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "n03",
+      "input_tokens": 117,
+      "negative_tokens": 6,
+      "negative_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "n04",
+      "input_tokens": 108,
+      "negative_tokens": 11,
+      "negative_positions": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "n05",
+      "input_tokens": 114,
+      "negative_tokens": 17,
+      "negative_positions": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "n06",
+      "input_tokens": 118,
+      "negative_tokens": 17,
+      "negative_positions": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "id": "n07",
+      "input_tokens": 104,
+      "negative_tokens": 14,
+      "negative_positions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "n08",
+      "input_tokens": 83,
+      "negative_tokens": 18,
+      "negative_positions": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "id": "n09",
+      "input_tokens": 96,
+      "negative_tokens": 12,
+      "negative_positions": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "n10",
+      "input_tokens": 87,
+      "negative_tokens": 20,
+      "negative_positions": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "n11",
+      "input_tokens": 97,
+      "negative_tokens": 9,
+      "negative_positions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "n12",
+      "input_tokens": 89,
+      "negative_tokens": 10,
+      "negative_positions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "n13",
+      "input_tokens": 93,
+      "negative_tokens": 10,
+      "negative_positions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "n14",
+      "input_tokens": 112,
+      "negative_tokens": 26,
+      "negative_positions": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "seed": 9127,
+  "learning_rate": 0.0005,
+  "steps": 96,
+  "negative_factor": 0.9,
+  "gradient_clip": 1.0,
+  "rank": 8,
+  "update_scale": 2.0,
+  "updates": [
+    [
+      "n14",
+      "n09",
+      "n07"
+    ],
+    [
+      "n08",
+      "n03",
+      "n14"
+    ],
+    [
+      "n13",
+      "n13",
+      "n14"
+    ],
+    [
+      "n04",
+      "n01",
+      "n08"
+    ],
+    [
+      "n08",
+      "n08",
+      "n09"
+    ],
+    [
+      "n14",
+      "n11",
+      "n13"
+    ],
+    [
+      "n14",
+      "n06",
+      "n09"
+    ],
+    [
+      "n14",
+      "n03",
+      "n02"
+    ],
+    [
+      "n04",
+      "n01",
+      "n02"
+    ],
+    [
+      "n03",
+      "n04",
+      "n01"
+    ],
+    [
+      "n14",
+      "n10",
+      "n09"
+    ],
+    [
+      "n02",
+      "n08",
+      "n04"
+    ],
+    [
+      "n03",
+      "n05",
+      "n11"
+    ],
+    [
+      "n08",
+      "n09",
+      "n07"
+    ],
+    [
+      "n08",
+      "n02",
+      "n02"
+    ],
+    [
+      "n01",
+      "n03",
+      "n01"
+    ],
+    [
+      "n04",
+      "n05",
+      "n11"
+    ],
+    [
+      "n03",
+      "n06",
+      "n11"
+    ],
+    [
+      "n08",
+      "n06",
+      "n02"
+    ],
+    [
+      "n10",
+      "n10",
+      "n06"
+    ],
+    [
+      "n11",
+      "n02",
+      "n07"
+    ],
+    [
+      "n09",
+      "n04",
+      "n10"
+    ],
+    [
+      "n06",
+      "n06",
+      "n10"
+    ],
+    [
+      "n06",
+      "n10",
+      "n05"
+    ],
+    [
+      "n09",
+      "n05",
+      "n13"
+    ],
+    [
+      "n05",
+      "n08",
+      "n12"
+    ],
+    [
+      "n01",
+      "n12",
+      "n10"
+    ],
+    [
+      "n10",
+      "n11",
+      "n11"
+    ],
+    [
+      "n07",
+      "n01",
+      "n01"
+    ],
+    [
+      "n04",
+      "n10",
+      "n09"
+    ],
+    [
+      "n13",
+      "n10",
+      "n14"
+    ],
+    [
+      "n04",
+      "n11",
+      "n12"
+    ],
+    [
+      "n12",
+      "n08",
+      "n01"
+    ],
+    [
+      "n04",
+      "n06",
+      "n05"
+    ],
+    [
+      "n12",
+      "n09",
+      "n07"
+    ],
+    [
+      "n10",
+      "n06",
+      "n07"
+    ],
+    [
+      "n10",
+      "n12",
+      "n09"
+    ],
+    [
+      "n08",
+      "n03",
+      "n11"
+    ],
+    [
+      "n06",
+      "n07",
+      "n13"
+    ],
+    [
+      "n12",
+      "n04",
+      "n02"
+    ],
+    [
+      "n04",
+      "n03",
+      "n09"
+    ],
+    [
+      "n09",
+      "n08",
+      "n13"
+    ],
+    [
+      "n10",
+      "n03",
+      "n09"
+    ],
+    [
+      "n12",
+      "n01",
+      "n02"
+    ],
+    [
+      "n01",
+      "n03",
+      "n08"
+    ],
+    [
+      "n03",
+      "n10",
+      "n07"
+    ],
+    [
+      "n03",
+      "n12",
+      "n14"
+    ],
+    [
+      "n02",
+      "n03",
+      "n09"
+    ],
+    [
+      "n03",
+      "n03",
+      "n05"
+    ],
+    [
+      "n09",
+      "n13",
+      "n06"
+    ],
+    [
+      "n08",
+      "n09",
+      "n14"
+    ],
+    [
+      "n01",
+      "n03",
+      "n12"
+    ],
+    [
+      "n13",
+      "n07",
+      "n11"
+    ],
+    [
+      "n08",
+      "n13",
+      "n09"
+    ],
+    [
+      "n05",
+      "n08",
+      "n01"
+    ],
+    [
+      "n07",
+      "n07",
+      "n01"
+    ],
+    [
+      "n07",
+      "n13",
+      "n12"
+    ],
+    [
+      "n05",
+      "n09",
+      "n07"
+    ],
+    [
+      "n10",
+      "n08",
+      "n09"
+    ],
+    [
+      "n05",
+      "n10",
+      "n04"
+    ],
+    [
+      "n04",
+      "n11",
+      "n05"
+    ],
+    [
+      "n04",
+      "n05",
+      "n04"
+    ],
+    [
+      "n14",
+      "n14",
+      "n12"
+    ],
+    [
+      "n02",
+      "n01",
+      "n12"
+    ],
+    [
+      "n08",
+      "n13",
+      "n10"
+    ],
+    [
+      "n01",
+      "n10",
+      "n12"
+    ],
+    [
+      "n06",
+      "n14",
+      "n06"
+    ],
+    [
+      "n02",
+      "n09",
+      "n01"
+    ],
+    [
+      "n02",
+      "n11",
+      "n06"
+    ],
+    [
+      "n06",
+      "n11",
+      "n02"
+    ],
+    [
+      "n03",
+      "n08",
+      "n12"
+    ],
+    [
+      "n02",
+      "n06",
+      "n06"
+    ],
+    [
+      "n09",
+      "n12",
+      "n10"
+    ],
+    [
+      "n04",
+      "n03",
+      "n05"
+    ],
+    [
+      "n03",
+      "n10",
+      "n08"
+    ],
+    [
+      "n14",
+      "n03",
+      "n03"
+    ],
+    [
+      "n05",
+      "n01",
+      "n07"
+    ],
+    [
+      "n02",
+      "n06",
+      "n03"
+    ],
+    [
+      "n01",
+      "n14",
+      "n05"
+    ],
+    [
+      "n14",
+      "n07",
+      "n14"
+    ],
+    [
+      "n04",
+      "n12",
+      "n01"
+    ],
+    [
+      "n13",
+      "n05",
+      "n13"
+    ],
+    [
+      "n11",
+      "n06",
+      "n13"
+    ],
+    [
+      "n07",
+      "n14",
+      "n08"
+    ],
+    [
+      "n01",
+      "n14",
+      "n04"
+    ],
+    [
+      "n10",
+      "n08",
+      "n02"
+    ],
+    [
+      "n05",
+      "n11",
+      "n06"
+    ],
+    [
+      "n02",
+      "n06",
+      "n09"
+    ],
+    [
+      "n01",
+      "n12",
+      "n11"
+    ],
+    [
+      "n05",
+      "n01",
+      "n04"
+    ],
+    [
+      "n14",
+      "n09",
+      "n07"
+    ],
+    [
+      "n07",
+      "n01",
+      "n11"
+    ],
+    [
+      "n13",
+      "n08",
+      "n04"
+    ],
+    [
+      "n08",
+      "n10",
+      "n11"
+    ],
+    [
+      "n09",
+      "n13",
+      "n10"
+    ],
+    [
+      "n11",
+      "n12",
+      "n01"
+    ]
+  ],
+  "measurement_probes": [
+    {
+      "language": "tr",
+      "case": "p01",
+      "kind": "start",
+      "target": 26716,
+      "input_tokens": 95
+    },
+    {
+      "language": "tr",
+      "case": "p01",
+      "kind": "after_comma",
+      "target": 26716,
+      "input_tokens": 96
+    },
+    {
+      "language": "tr",
+      "case": "p01",
+      "kind": "completed",
+      "target": 151645,
+      "input_tokens": 140
+    },
+    {
+      "language": "tr",
+      "case": "p06",
+      "kind": "start",
+      "target": 47780,
+      "input_tokens": 115
+    },
+    {
+      "language": "tr",
+      "case": "p06",
+      "kind": "after_comma",
+      "target": 47780,
+      "input_tokens": 116
+    },
+    {
+      "language": "tr",
+      "case": "p06",
+      "kind": "completed",
+      "target": 151645,
+      "input_tokens": 143
+    },
+    {
+      "language": "en",
+      "case": "p01",
+      "kind": "start",
+      "target": 9707,
+      "input_tokens": 83
+    },
+    {
+      "language": "en",
+      "case": "p01",
+      "kind": "after_comma",
+      "target": 9707,
+      "input_tokens": 84
+    },
+    {
+      "language": "en",
+      "case": "p01",
+      "kind": "completed",
+      "target": 151645,
+      "input_tokens": 115
+    },
+    {
+      "language": "en",
+      "case": "p06",
+      "kind": "start",
+      "target": 11190,
+      "input_tokens": 76
+    },
+    {
+      "language": "en",
+      "case": "p06",
+      "kind": "after_comma",
+      "target": 11190,
+      "input_tokens": 77
+    },
+    {
+      "language": "en",
+      "case": "p06",
+      "kind": "completed",
+      "target": 151645,
+      "input_tokens": 90
+    }
+  ]
+}

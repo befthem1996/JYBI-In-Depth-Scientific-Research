@@ -4,6 +4,6 @@ Each study has its own scope, publication status, evidence, reproduction instruc
 
 | Study | Status |
 | --- | --- |
-| [Failure mechanisms in small language models](small-language-model-failure-mechanisms/README.md) | Preparing materials for publication; results not yet released |
+| [Failure mechanisms in small language models](small-language-model-failure-mechanisms/README.md) | v0.1.0 archival results; independent replication pending |
 
 See the [research policy](../RESEARCH_POLICY.md) and [license policy](../LICENSING.md) before preparing any material for public release.

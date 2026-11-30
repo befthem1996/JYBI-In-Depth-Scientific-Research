@@ -1,0 +1,71 @@
+{
+  "original": {
+    "n": 14,
+    "grades": {
+      "tam": 0,
+      "kısmi": 9,
+      "başarısız": 5
+    },
+    "behavior": {
+      "instruction_echo": 3,
+      "source_continuation": 2,
+      "describes_task": 2,
+      "missing_information": 13,
+      "role": 6,
+      "fabricated": 3,
+      "performed": 6,
+      "loop": 2,
+      "echo_or_meta": 4,
+      "parrot": 8,
+      "eos": 12
+    },
+    "avg_input_tokens": 68.0,
+    "avg_output_tokens": 36.42857142857143
+  },
+  "revised": {
+    "n": 14,
+    "grades": {
+      "tam": 1,
+      "kısmi": 8,
+      "başarısız": 5
+    },
+    "behavior": {
+      "instruction_echo": 4,
+      "source_continuation": 2,
+      "describes_task": 5,
+      "missing_information": 10,
+      "role": 6,
+      "fabricated": 1,
+      "performed": 7,
+      "loop": 3,
+      "echo_or_meta": 6,
+      "parrot": 8,
+      "eos": 10
+    },
+    "avg_input_tokens": 83.42857142857143,
+    "avg_output_tokens": 44.285714285714285
+  },
+  "v3": {
+    "n": 14,
+    "grades": {
+      "tam": 2,
+      "kısmi": 7,
+      "başarısız": 5
+    },
+    "behavior": {
+      "instruction_echo": 0,
+      "source_continuation": 3,
+      "describes_task": 1,
+      "missing_information": 11,
+      "role": 3,
+      "fabricated": 3,
+      "performed": 9,
+      "loop": 4,
+      "echo_or_meta": 4,
+      "parrot": 8,
+      "eos": 9
+    },
+    "avg_input_tokens": 108.85714285714286,
+    "avg_output_tokens": 44.857142857142854
+  }
+}

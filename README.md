@@ -10,9 +10,9 @@ This repository is a public collection of scientific investigations. It is inten
 
 | Study | Scope | Publication status |
 | --- | --- | --- |
-| [Failure mechanisms in small language models](studies/small-language-model-failure-mechanisms/README.md) | Generation failures, causal investigation, and evaluation of targeted interventions | Publication preparation |
+| [Failure mechanisms in small language models](studies/small-language-model-failure-mechanisms/README.md) | Generation failures, causal investigation, and evaluation of targeted interventions | Archived evidence released (v0.1.0) |
 
-**Current status:** The publication framework is available. No experimental results or research artifacts have been released or independently validated through this repository yet.
+**Current status:** Version 0.1.0 of the first study is available. It contains internally checked archival results. Independent replication and review are pending.
 
 ## Research principles
 
@@ -36,7 +36,7 @@ Bu depo, insanlığın yararına bilimsel ve teknolojik bilginin ilerlemesini am
 
 Araştırma soruları, sınanabilir hipotezler, deney yöntemleri, gözlemler, başarısız deneyler, sınırlılıklar ve paylaşım hakkı doğrulanmış tekrar üretim materyalleri burada düzenli biçimde yayımlanacaktır.
 
-İlk çalışma: [Küçük dil modellerindeki bozulma mekanizmaları](studies/small-language-model-failure-mechanisms/README.md). Şu anda yayın hazırlığı aşamasındadır; deney sonuçları henüz yayımlanmamıştır.
+İlk çalışma: [Küçük dil modellerindeki bozulma mekanizmaları](studies/small-language-model-failure-mechanisms/README.md). İlk arşiv yayını 0.1.0, içeride doğrulanan deney sonuçlarını içerir. Bağımsız tekrar ve denetim bekleniyor.
 
 Gözlemsel bulgular ile nedensel kanıtlar birbirinden ayrılacak, bir belirtinin ortadan kalkması tek başına başarılı bir onarım sayılmayacaktır. Yayımlanmadan önce her materyalin kaynağı ve lisans uygunluğu ayrı ayrı incelenecektir.
 

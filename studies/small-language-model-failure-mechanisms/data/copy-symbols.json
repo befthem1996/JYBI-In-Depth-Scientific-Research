@@ -1,0 +1,552 @@
+[
+  {
+    "case": "c01",
+    "expected_initial_token": 86475,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 14.41779613494873,
+          "winner_probability": 0.32997766251467464,
+          "entropy_nats": 3.677001714706421,
+          "selected": {
+            "11": {
+              "logit": 1.3232941627502441,
+              "p": 6.786011510665125e-07,
+              "rank": 11268
+            },
+            "56": {
+              "logit": 14.41779613494873,
+              "p": 0.32997766251467464,
+              "rank": 1
+            },
+            "86475": {
+              "logit": 12.38137435913086,
+              "p": 0.04306037441116712,
+              "rank": 6
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 7,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 7,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 15.321887016296387,
+          "winner_probability": 0.3385139540481313,
+          "entropy_nats": 2.8573665618896484,
+          "selected": {
+            "11": {
+              "logit": -0.4819854199886322,
+              "p": 4.634917239824733e-08,
+              "rank": 42295
+            },
+            "56": {
+              "logit": 15.321887016296387,
+              "p": 0.3385139540481313,
+              "rank": 1
+            },
+            "86475": {
+              "logit": 14.45205307006836,
+              "p": 0.14184449734873542,
+              "rank": 2
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 13,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 5,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "case": "c02",
+    "expected_initial_token": 9011,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 14.053574562072754,
+          "winner_probability": 0.20085899588127343,
+          "entropy_nats": 3.8236374855041504,
+          "selected": {
+            "11": {
+              "logit": 1.3422422409057617,
+              "p": 6.059402510930718e-07,
+              "rank": 12293
+            },
+            "56": {
+              "logit": 14.053574562072754,
+              "p": 0.20085899588127343,
+              "rank": 1
+            },
+            "9011": {
+              "logit": 13.719505310058594,
+              "p": 0.14381588381065596,
+              "rank": 2
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 7,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 7,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 9011,
+          "winner_logit": 16.026153564453125,
+          "winner_probability": 0.4978747354698724,
+          "entropy_nats": 2.4079580307006836,
+          "selected": {
+            "11": {
+              "logit": -0.2905399203300476,
+              "p": 4.081973164949636e-08,
+              "rank": 39243
+            },
+            "56": {
+              "logit": 14.323529243469238,
+              "p": 0.09071513293179878,
+              "rank": 2
+            },
+            "9011": {
+              "logit": 16.026153564453125,
+              "p": 0.4978747354698724,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 9011,
+            "tokens": 10,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 9011,
+            "tokens": 10,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "case": "c03",
+    "expected_initial_token": 44,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 44,
+          "winner_logit": 14.62837028503418,
+          "winner_probability": 0.34518132608179136,
+          "entropy_nats": 3.395806312561035,
+          "selected": {
+            "11": {
+              "logit": 1.45196533203125,
+              "p": 6.540445489306022e-07,
+              "rank": 7665
+            },
+            "56": {
+              "logit": 10.430103302001953,
+              "p": 0.005185171300157477,
+              "rank": 21
+            },
+            "44": {
+              "logit": 14.62837028503418,
+              "p": 0.34518132608179136,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 44,
+            "tokens": 3,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 44,
+            "tokens": 3,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 44,
+          "winner_logit": 16.238815307617188,
+          "winner_probability": 0.5570181833644332,
+          "entropy_nats": 2.205435276031494,
+          "selected": {
+            "11": {
+              "logit": 0.6782264113426208,
+              "p": 9.727281400162405e-08,
+              "rank": 11519
+            },
+            "56": {
+              "logit": 11.907423973083496,
+              "p": 0.0073243656468416195,
+              "rank": 10
+            },
+            "44": {
+              "logit": 16.238815307617188,
+              "p": 0.5570181833644332,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 44,
+            "tokens": 6,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 44,
+            "tokens": 9,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "case": "c04",
+    "expected_initial_token": 50,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 50,
+          "winner_logit": 14.806041717529297,
+          "winner_probability": 0.3981520443442833,
+          "entropy_nats": 3.3466029167175293,
+          "selected": {
+            "11": {
+              "logit": 1.4591903686523438,
+              "p": 6.361873925945765e-07,
+              "rank": 8586
+            },
+            "56": {
+              "logit": 10.293107986450195,
+              "p": 0.004366231247348165,
+              "rank": 23
+            },
+            "50": {
+              "logit": 14.806041717529297,
+              "p": 0.3981520443442833,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 50,
+            "tokens": 3,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 50,
+            "tokens": 3,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 50,
+          "winner_logit": 14.926813125610352,
+          "winner_probability": 0.3237298963346226,
+          "entropy_nats": 3.3802573680877686,
+          "selected": {
+            "11": {
+              "logit": 0.1874607652425766,
+              "p": 1.285178380766979e-07,
+              "rank": 21917
+            },
+            "56": {
+              "logit": 11.372255325317383,
+              "p": 0.009256737960662396,
+              "rank": 13
+            },
+            "50": {
+              "logit": 14.926813125610352,
+              "p": 0.3237298963346226,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 50,
+            "tokens": 9,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 50,
+            "tokens": 9,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "case": "c05",
+    "expected_initial_token": 86475,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 13.794081687927246,
+          "winner_probability": 0.22828412387435285,
+          "entropy_nats": 4.151230335235596,
+          "selected": {
+            "11": {
+              "logit": 1.3252677917480469,
+              "p": 8.776849235917621e-07,
+              "rank": 10685
+            },
+            "56": {
+              "logit": 13.794081687927246,
+              "p": 0.22828412387435285,
+              "rank": 1
+            },
+            "86475": {
+              "logit": 12.057856559753418,
+              "p": 0.040220060248404584,
+              "rank": 7
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 4,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 4,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 14.785639762878418,
+          "winner_probability": 0.3122336877941716,
+          "entropy_nats": 3.3001298904418945,
+          "selected": {
+            "11": {
+              "logit": -0.5753297805786133,
+              "p": 6.657258933606617e-08,
+              "rank": 43944
+            },
+            "56": {
+              "logit": 14.785639762878418,
+              "p": 0.3122336877941716,
+              "rank": 1
+            },
+            "86475": {
+              "logit": 13.919702529907227,
+              "p": 0.1313433220319524,
+              "rank": 2
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 7,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 10,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "case": "c06",
+    "expected_initial_token": 33,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 33,
+          "winner_logit": 14.171601295471191,
+          "winner_probability": 0.22409855080512706,
+          "entropy_nats": 3.6953961849212646,
+          "selected": {
+            "11": {
+              "logit": 1.3025133609771729,
+              "p": 5.773845664742304e-07,
+              "rank": 9703
+            },
+            "56": {
+              "logit": 12.73648452758789,
+              "p": 0.053355077476910914,
+              "rank": 4
+            },
+            "33": {
+              "logit": 14.171601295471191,
+              "p": 0.22409855080512706,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 33,
+            "tokens": 9,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 33,
+            "tokens": 9,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 33,
+          "winner_logit": 15.829973220825195,
+          "winner_probability": 0.3748484017297132,
+          "entropy_nats": 2.615164041519165,
+          "selected": {
+            "11": {
+              "logit": 0.22068870067596436,
+              "p": 6.234900539258872e-08,
+              "rank": 20120
+            },
+            "56": {
+              "logit": 14.355855941772461,
+              "p": 0.0858330734039538,
+              "rank": 4
+            },
+            "33": {
+              "logit": 15.829973220825195,
+              "p": 0.3748484017297132,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 33,
+            "tokens": 10,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 33,
+            "tokens": 10,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  },
+  {
+    "case": "c07",
+    "expected_initial_token": 56,
+    "arms": {
+      "A": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 14.92858600616455,
+          "winner_probability": 0.4118243341986244,
+          "entropy_nats": 3.0748448371887207,
+          "selected": {
+            "11": {
+              "logit": 2.1145143508911133,
+              "p": 1.1210665498499432e-06,
+              "rank": 4429
+            },
+            "56": {
+              "logit": 14.92858600616455,
+              "p": 0.4118243341986244,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 8,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 8,
+            "natural_eos": true
+          }
+        }
+      },
+      "F": {
+        "first": {
+          "winner_id": 56,
+          "winner_logit": 16.772724151611328,
+          "winner_probability": 0.7581337004535509,
+          "entropy_nats": 1.4580713510513306,
+          "selected": {
+            "11": {
+              "logit": -0.01599705219268799,
+              "p": 3.877009143482098e-08,
+              "rank": 23137
+            },
+            "56": {
+              "logit": 16.772724151611328,
+              "p": 0.7581337004535509,
+              "rank": 1
+            }
+          }
+        },
+        "outputs": {
+          "1.0": {
+            "first_token": 56,
+            "tokens": 9,
+            "natural_eos": true
+          },
+          "1.1": {
+            "first_token": 56,
+            "tokens": 9,
+            "natural_eos": true
+          }
+        }
+      }
+    }
+  }
+]
